@@ -12,7 +12,7 @@ jobs:
       - env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          # batch 13
+          # batch 14
           mkdir -p tmp w b
           for t in $(gh release list -R "$GITHUB_REPOSITORY" --json tagName -q '.[].tagName'); do
             mkdir -p tmp/$t; gh release download "$t" -R "$GITHUB_REPOSITORY" -D tmp/$t --clobber
