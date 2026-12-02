@@ -12,8 +12,8 @@ jobs:
       - env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          # batch 23
-          mkdir -p tmp w b
+          # batch 24
+          mkdir -p tmp w b wp bp
           for t in $(gh release list -R "$GITHUB_REPOSITORY" --json tagName -q '.[].tagName'); do
             mkdir -p tmp/$t; gh release download "$t" -R "$GITHUB_REPOSITORY" -D tmp/$t --clobber || true
           done
@@ -21,8 +21,9 @@ jobs:
             n=$(basename "$f" | sed -E 's/^[0-9]+-//')
             case "$n" in w_*) mv -f "$f" "w/${n#w_}";; b_*) mv -f "$f" "b/${n#b_}";; esac
           done
+          for z in tmp/*/*posters.dat; do if [ -f "$z" ]; then unzip -oq "$z" -d . ; fi; done
           rm -rf tmp
           ls w | wc -l; ls b | wc -l; du -sh w b
       - run: |
           git config user.name bot; git config user.email bot@users.noreply.github.com
-          git add -A w b; git commit -m "add clips" && git push || true
+          git add -A w b wp bp; git commit -m "add clips" && git push || true
