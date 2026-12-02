@@ -12,10 +12,10 @@ jobs:
       - env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          # batch 20
+          # batch 21
           mkdir -p tmp w b
           for t in $(gh release list -R "$GITHUB_REPOSITORY" --json tagName -q '.[].tagName'); do
-            mkdir -p tmp/$t; gh release download "$t" -R "$GITHUB_REPOSITORY" -D tmp/$t --clobber
+            mkdir -p tmp/$t; gh release download "$t" -R "$GITHUB_REPOSITORY" -D tmp/$t --clobber || true
           done
           for f in tmp/*/*; do
             n=$(basename "$f" | sed -E 's/^[0-9]+-//')
